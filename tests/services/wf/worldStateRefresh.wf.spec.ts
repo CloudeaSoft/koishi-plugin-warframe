@@ -7,6 +7,7 @@ import {
   createWorldStateRefresher,
   diffWorldStates,
 } from '../../../src/warframe/services/world-state-refresh'
+import { officialZh } from '../../helpers/officialZh'
 
 type WorldStateSnapshot = Parameters<typeof diffWorldStates>[0]
 
@@ -108,7 +109,7 @@ describe('world-state change detection', () => {
       {
         type: 'alert',
         id: 'a1',
-        description: 'Lotus 的赏赐',
+        description: officialZh('/Lotus/Language/Alerts/LotusGiftDesc'),
         node: 'E Prime (地球)',
         missionType: '防御',
         reward: '电磁力场装置、英勇徽章 x20、1000 现金',
