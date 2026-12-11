@@ -1,11 +1,11 @@
 import { expect } from 'chai'
 import { dict_zh, ExportRegions } from 'warframe-public-export-plus'
 import { t } from '../../../src/i18n'
-import { dictZhExtra } from '../../../src/warframe/assets'
 import { resolveExportItemNameZh } from '../../../src/warframe/infrastructure/wf/bounty-adapter'
 import { adaptAlerts } from '../../../src/warframe/services'
 import { msToHumanReadable } from '../../../src/warframe/utils/time'
 import worldStateJSON from '../../assets/example-world-state.json'
+import { officialZh } from '../../helpers/officialZh'
 import 'reflect-metadata'
 
 const NOW = Date.parse('2026-08-25T09:00:00Z')
@@ -15,11 +15,7 @@ const LOTUS_REWARD = '/Lotus/Types/Items/Research/EnergyComponent'
 const TITLE_KEY = '/Lotus/Language/Menu/AlertPopup_Alert'
 const NIGHTMARE_KEY = '/Lotus/Language/Menu/NightmareModeName'
 
-function officialZh(key: string): string {
-  const text = dict_zh[key] ?? dictZhExtra[key]
-  expect(text, key).to.be.a('string').and.not.equal(key)
-  return text
-}
+const LOTUS_GIFT_KEY = '/Lotus/Language/Alerts/LotusGiftDesc'
 
 function parsedAlert(overrides: Record<string, unknown> = {}) {
   return {
@@ -119,13 +115,13 @@ describe('adaptAlerts', () => {
       ...worldStateJSON.Alerts[0],
       MissionInfo: {
         ...worldStateJSON.Alerts[0].MissionInfo,
-        descText: '/Lotus/Language/Alerts/LotusGiftDesc',
+        descText: LOTUS_GIFT_KEY,
         missionReward: { items: [LOTUS_REWARD], credits: 0 },
       },
     })
     const board = await adaptAlerts([raw], raw.activation.getTime())
 
-    expect(board.alerts[0]).to.include({ description: 'Lotus 的赏赐' })
+    expect(board.alerts[0]).to.include({ description: officialZh(LOTUS_GIFT_KEY) })
     expect(board.alerts[0].rewards).to.deep.equal([{ name: '电磁力场装置', count: 1 }])
   })
 
@@ -164,7 +160,7 @@ describe('adaptAlerts', () => {
       },
     })], NOW)
 
-    expect(board.alerts[0]).to.deep.include({ description: 'Lotus 的赏赐', type: '拦截' })
+    expect(board.alerts[0]).to.deep.include({ description: officialZh(LOTUS_GIFT_KEY), type: '拦截' })
     expect(board.alerts[0].node.system).to.equal('虚空')
     expect(board.alerts[0].rewards).to.deep.equal([{ name: '电磁力场装置', count: 1 }])
   })

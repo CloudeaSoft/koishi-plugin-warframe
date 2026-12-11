@@ -30,6 +30,20 @@ describe('globalWorldStateFactory', () => {
     }
   })
 
+  it('keeps a fissure on an unmapped node alongside known fissures', async () => {
+    const mission = worldStateJSON.ActiveMissions[0]
+    const result = await globalWorldStateFactory(JSON.stringify({
+      ...worldStateJSON,
+      ActiveMissions: [
+        { ...mission, Node: 'TauNodeUnmapped', MissionType: 'MT_SURVIVAL', Hard: true },
+        mission,
+      ],
+    }))
+
+    expect(result.spFissures[0].node).to.include({ name: 'TauNodeUnmapped', type: '生存' })
+    expect(result.fissures).to.have.lengthOf(1)
+  })
+
   it('builds categorized fissures and raw extracts from fixture JSON', async () => {
     const json = JSON.stringify(worldStateJSON)
     const result = await globalWorldStateFactory(json)

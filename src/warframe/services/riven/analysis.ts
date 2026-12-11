@@ -110,13 +110,8 @@ function analyzeWeaponRivenStat(
       return failure('riven.unverifiedStat', false, { stat: stat.name })
     const value = stat.unit === 'multiply' ? entry.value - 1 : entry.value
     const positive = value / stat.baseValue > 0
-    // The supplied Strun card has this curse, although generation metadata excludes it.
-    // Accept analysis of an existing card without changing the list of rollable stats.
-    const observedShotgunZoom = weaponRiven.calc.riventype === 'Shotgun' && stat.gameRef === 'WeaponZoomFovMod' && !positive
-    if (value === 0 || (positive ? !stat.canBeBuff : !stat.canBeCurse && !observedShotgunZoom))
+    if (value === 0 || (positive ? !stat.canBeBuff : !stat.canBeCurse))
       return failure('riven.statTypeError')
-    if (observedShotgunZoom)
-      notes.push('霰弹枪负变焦按现有卡片兼容解析，范围使用导出基础值作参考；不代表当前可洗出该词条。')
     if (entries.some(e => e.stat.gameRef === stat.gameRef))
       return failure('riven.statTypeError')
     entries.push({ stat, value, displayedValue: entry.value, positive, sourceIndex })

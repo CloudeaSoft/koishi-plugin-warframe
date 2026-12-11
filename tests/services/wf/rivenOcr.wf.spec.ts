@@ -213,15 +213,14 @@ describe('riven screenshot OCR recovery', () => {
     }
   })
 
-  it('analyzes the observed shotgun zoom curse without enabling a positive zoom stat', async () => {
+  it('analyzes both the observed shotgun zoom curse and a zoom buff', async () => {
     const negative = await parseOCRResult(['斯特朗', '+120.6%暴击伤害', '+163.9%多重射击', '-48.3%变焦'])
     const result = analyzeRivenStat(negative!)
     expect(result.ok).to.equal(true)
     if (result.ok) {
       expect(result.data.curses?.[0].value).to.equal(-48.3)
-      expect(result.data.notes?.length).to.be.greaterThan(0)
     }
     const positive = await parseOCRResult(['斯特朗', '+120.6%暴击伤害', '+163.9%多重射击', '+48.3%变焦'])
-    expect(analyzeRivenStat(positive!).ok).to.equal(false)
+    expect(analyzeRivenStat(positive!).ok).to.equal(true)
   })
 })

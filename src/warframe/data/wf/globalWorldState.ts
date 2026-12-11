@@ -10,7 +10,7 @@ import type {
   RawWorldEvent,
 } from '../../types'
 
-import { dict_zh, ExportRegions } from 'warframe-public-export-plus'
+import { dict_zh, ExportMissionTypes, ExportRegions } from 'warframe-public-export-plus'
 import {
   extractCalendarRaw,
   extractEventsRaw,
@@ -25,6 +25,7 @@ import { regionToShort } from '../../infrastructure/wf/wf-export-adapter'
 import {
   fissureTierName,
   fissureTierNumToNumber,
+  getMissionTypeKey,
   getSolNodeKey,
 } from '../../infrastructure/wf/wfcd-adapter'
 import { createAsyncCache } from '../../utils'
@@ -44,8 +45,24 @@ export interface GlobalWorldStateData {
   rjFissures: Fissure[]
 }
 
+async function getFissureNode(fissure: ParsedFissure): Promise<Fissure['node']> {
+  const region = ExportRegions[fissure.nodeKey] ?? ExportRegions[await getSolNodeKey(fissure.nodeKey)]
+  if (region) {
+    return regionToShort(region, dict_zh)
+  }
+
+  const missionType = await getMissionTypeKey(fissure.missionTypeKey)
+  return {
+    name: fissure.node,
+    system: '',
+    type: dict_zh[ExportMissionTypes[missionType]?.name ?? ''] ?? fissure.missionType,
+    faction: fissure.enemy === fissure.node ? '' : fissure.enemy,
+    minLevel: 0,
+    maxLevel: 0,
+  }
+}
+
 export async function adaptFissure(fissure: ParsedFissure): Promise<Fissure> {
-  const nodeKey = await getSolNodeKey(fissure.nodeKey)
   const tierName
     = fissure.tierNum in fissureTierName
       ? dict_zh[
@@ -62,7 +79,7 @@ export async function adaptFissure(fissure: ParsedFissure): Promise<Fissure> {
     hard: fissure.isHard,
     activation: fissure.activation?.getTime() ?? 0,
     expiry: fissure.expiry?.getTime() ?? 0,
-    node: regionToShort(ExportRegions[nodeKey], dict_zh),
+    node: await getFissureNode(fissure),
     tier: String(tierName),
     tierNum: fissureTierNumToNumber(fissure.tierNum),
   }

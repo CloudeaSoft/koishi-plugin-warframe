@@ -395,6 +395,7 @@ export function FissureComponent(fissures: Fissure[], type: 'fissure' | 'sp-fiss
           .filter(f => f.expiry - Date.now() > 0)
           .map((f) => {
             const timeLeft = f.expiry - Date.now()
+            const levelOffset = f.hard ? 105 : 5
             return (
               <li style="margin-top:10px;color:var(--wf-text-body);">
                 <span style={`color:${tierColors[f.tierNum - 1]};`}>
@@ -408,11 +409,7 @@ export function FissureComponent(fissures: Fissure[], type: 'fissure' | 'sp-fiss
                 <span style="margin-left:10px;">{f.node.type}</span>
                 <span style="margin-left:10px;color:var(--wf-accent);">
                   {f.node.faction}
-                  (
-                  {f.node.minLevel + 5 + (f.hard ? 100 : 0)}
-                  -
-                  {f.node.maxLevel + 5 + (f.hard ? 100 : 0)}
-                  )
+                  {f.node.maxLevel > 0 ? `(${f.node.minLevel + levelOffset}-${f.node.maxLevel + levelOffset})` : ''}
                 </span>
                 <span
                   style={`margin-left:10px;color:${
