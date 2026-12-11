@@ -38,7 +38,7 @@ describe('bounty adapter', () => {
   it('resolves gear store items via ExportGear', () => {
     expect(resolveExportItemNameZh(
       '/Lotus/StoreItems/Types/Game/FishBait/Infested/OrokinFishBaitA',
-    )).to.equal('“秩序”残留物')
+    )).to.equal('"秩序"残留物')
   })
 
   it('resolves Blueprint leaves via dict_zh *Name keys', () => {
