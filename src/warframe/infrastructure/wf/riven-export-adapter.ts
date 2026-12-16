@@ -130,9 +130,7 @@ export function adaptRivenDefinitions(definitions: RivenExportDefinition[]): Rec
           ? 'percent'
           : /\|s\b/.test(raw.locTag) ? 'seconds' : ''
       const metadata = ExportUpgrades[definition.uniqueName]?.upgradeEntries?.find(x => x.tag === tag)
-      // Update 45 omits the display flag for ammo efficiency but still exports a negative cost.
-      const reverse = raw.reverseValueSymbol ?? (tag === 'WeaponAmmoEfficiency' && raw.value < 0)
-      const baseValue = raw.value * 90 * (unit === 'percent' ? 100 : 1) * (reverse ? -1 : 1)
+      const baseValue = raw.value * 90 * (unit === 'percent' ? 100 : 1) * (raw.reverseValueSymbol ? -1 : 1)
       result[type].push({
         gameRef: tag,
         key: normalizeName(englishName),
