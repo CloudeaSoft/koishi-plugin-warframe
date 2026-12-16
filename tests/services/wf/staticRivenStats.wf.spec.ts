@@ -161,6 +161,19 @@ describe('getStaticRivenStats Tests', () => {
     expect(result.negative).to.be.an('object')
   })
 
+  it('uses Update 45 physical damage ranges for every category at the default layout and disposition', async () => {
+    for (const category of ['Rifle', 'Shotgun', 'Pistol', 'Melee', 'Archgun', 'Kitgun', 'Zaw']) {
+      const result = expectRivenStatResult(await getStaticRivenStats(category, '31', 1.2))
+      for (const key of ['impact', 'puncture', 'slash']) {
+        const label = `${category} ${key}`
+        expect(result.positive[key]?.min, label).to.be.closeTo(182.25, 1e-8)
+        expect(result.positive[key]?.max, label).to.be.closeTo(222.75, 1e-8)
+        expect(result.negative?.[key]?.min, label).to.be.closeTo(-178.2, 1e-8)
+        expect(result.negative?.[key]?.max, label).to.be.closeTo(-145.8, 1e-8)
+      }
+    }
+  })
+
   it('each positive stat should have name, max, min, unit', async () => {
     const result = expectRivenStatResult(
       await getStaticRivenStats('步枪', '2', 1.0),

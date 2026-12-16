@@ -17,6 +17,19 @@ vi.mock('tencentcloud-sdk-nodejs-ocr', () => ({
 }))
 
 describe('riven image analysis pipeline', () => {
+  it('grades Update 45 physical damage on a full-rank card', async () => {
+    external.image.mockResolvedValueOnce(new Blob(['physical']))
+    const lines = ['螺钉步枪', '+168.8%暴击几率', '+135%暴击伤害', '+202.5%切割伤害', '-162%冲击伤害']
+    external.ocr.mockResolvedValueOnce({ TextDetections: lines.map(DetectedText => ({ DetectedText })) })
+    const result = await getAnalyzedRiven({ id: 'test', key: 'test' }, 'https://fixtures.invalid/physical.png')
+    if (!result.ok) {
+      throw new Error(result.error.code)
+    }
+    expect(result.data.disposition).to.equal(1.2)
+    expect(result.data.buffs[2].percent).to.be.closeTo(0, 1e-8)
+    expect(result.data.curses[0].percent).to.be.closeTo(0, 1e-8)
+  })
+
   for (const sample of [...feishu, ...web]) {
     it(`analyzes all fields of ${sample.id} with fallback only when needed`, async () => {
       external.image.mockResolvedValueOnce(new Blob([sample.id]))
@@ -28,6 +41,12 @@ describe('riven image analysis pipeline', () => {
       external.ocr.mockResolvedValueOnce(response(sample.blocks))
       external.basic.mockReset().mockResolvedValue(response(sample.fallbackBlocks))
       const result = await getAnalyzedRiven({ id: 'test', key: 'test' }, `https://fixtures.invalid/${sample.id}.png`)
+      expect(external.basic.mock.calls.length).to.equal(['feishu-3', 'feishu-4', 'feishu-6', 'feishu-7', 'web-dual-toxocyst'].includes(sample.id) ? 1 : 0)
+      // Both screenshots show the same pre-45.0 Puncture penalty.
+      if (['feishu-6', 'feishu-7'].includes(sample.id)) {
+        expect(result).to.deep.equal({ ok: false, error: { code: 'riven.variantUnmatched', retryable: false } })
+        return
+      }
       expect(result.ok).to.equal(true)
       if (!result.ok) {
         throw new Error(result.error.code)
@@ -41,7 +60,6 @@ describe('riven image analysis pipeline', () => {
       }
       expect(result.data.name).to.equal(detectedNames[sample.id] ?? sample.expected.name)
       expect([...result.data.buffs, ...result.data.curses].map(a => [a.gameRef, a.value])).to.deep.equal(sample.expected.stats.map(s => s.slice(0, 2)))
-      expect(external.basic.mock.calls.length).to.equal(['feishu-3', 'feishu-4', 'feishu-6', 'feishu-7', 'web-dual-toxocyst'].includes(sample.id) ? 1 : 0)
     })
   }
 
@@ -71,7 +89,7 @@ describe('riven image analysis pipeline', () => {
       const result = await getAnalyzedRiven({ id: 'test', key: 'test' }, `https://fixtures.invalid/${sample.id}.png`)
       // These historical cards do not fit any current full-rank family range;
       // OCR is still covered separately, but auto-detection must not score them.
-      if (['test-riven', 'test-riven2'].includes(sample.id)) {
+      if (['test-riven', 'test-riven2', 'new-1', 'test-riven5'].includes(sample.id)) {
         expect(result).to.deep.equal({ ok: false, error: { code: 'riven.variantUnmatched', retryable: false } })
         return
       }
