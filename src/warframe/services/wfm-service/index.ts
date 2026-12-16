@@ -8,6 +8,7 @@ import type {
   Relic,
   RivenAttributeShortInternal,
   RivenItem,
+  RivenOrder,
   RivenOrderInternal,
   WarframeResult,
 } from '../../types'
@@ -147,6 +148,14 @@ export async function getItemOrders(input: string): Promise<WarframeResult<{ ite
   }
 }
 
+function isAvailableRiven(order: RivenOrder): boolean {
+  return order.owner?.status === 'ingame'
+    && order.visible
+    && !order.private
+    && !order.closed
+    && order.is_direct_sell
+}
+
 export async function getRivenOrders(input: string): Promise<WarframeResult<{ item: RivenItem, orders: RivenOrderInternal[] }>> {
   if (!input || !input.trim()) {
     return failure('wfm.inputItemName')
@@ -172,18 +181,27 @@ export async function getRivenOrders(input: string): Promise<WarframeResult<{ it
     return failure('wfm.rivenOrderFetchFailed', true)
   }
 
-  const top5 = data
-    .filter(
-      order =>
-        order.owner?.status === 'ingame'
-        && order.visible
-        && !order.private
-        && !order.closed
-        && order.is_direct_sell,
-    )
+  const limit = 5
+  let available = data.filter(isAvailableRiven)
+  // WFM caps price-sorted searches before we can filter offline sellers.
+  // Each polarity gets its own 100 listings, including some from the first page.
+  if (data.length >= 100 && available.length < limit) {
+    const pages = await Promise.all(['madurai', 'naramon', 'vazarin'].map(async polarity =>
+      wfmClient.rivens.getOrders(itemId, { ...filters.data, polarity }),
+    ))
+    const merged = new Map(data.map(order => [order.id, order]))
+    for (const page of pages) {
+      for (const order of page ?? []) merged.set(order.id, order)
+    }
+    available = [...merged.values()].filter(isAvailableRiven)
+    if (!available.length && pages.includes(undefined))
+      return failure('wfm.rivenOrderFetchFailed', true)
+  }
+
+  const top5 = available
     .sort((a, b) => toTimeStamp(b.updated) - toTimeStamp(a.updated)) // Update Time DESC
     .sort((a, b) => a.starting_price - b.starting_price) // Price ASC
-    .slice(0, 5) // Top 5
+    .slice(0, limit)
 
   if (top5.length === 0) {
     return failure('wfm.noOnlineRivenSeller')

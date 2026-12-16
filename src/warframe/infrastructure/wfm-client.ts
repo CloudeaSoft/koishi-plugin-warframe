@@ -14,7 +14,7 @@ import {
 } from 'wfm-api-client'
 import { fetchHttp2Text } from '../utils/http'
 
-type RivenOrderOptions = CallOptions & RivenOrderFilters
+type RivenOrderOptions = CallOptions & RivenOrderFilters & { polarity?: string }
 type PluginWfmClient = Omit<WfmApiClient, 'rivens'> & {
   rivens: Omit<WfmApiClient['rivens'], 'getOrders'> & {
     getOrders: (weaponUrlName: string, options?: RivenOrderOptions) => Promise<RivenOrder[] | undefined>
@@ -27,14 +27,16 @@ function rivenOrderFiltersPlugin(): WfmPlugin {
   return {
     wrap: next => async (ctx) => {
       const options: RivenOrderOptions | undefined = ctx.init.context
-      if (ctx.url.startsWith('https://api.warframe.market/v1/auctions/search?')
-        && (options?.positiveStats?.length || options?.negativeStat)) {
+      if (ctx.url.startsWith('https://api.warframe.market/v1/auctions/search?')) {
         const url = new URL(ctx.url)
-        if (options.positiveStats?.length) {
+        url.searchParams.set('buyout_policy', 'direct')
+        if (options?.polarity)
+          url.searchParams.set('polarity', options.polarity)
+        if (options?.positiveStats?.length) {
           url.searchParams.set('positive_stats', [...new Set(options.positiveStats)].sort().join(','))
           url.searchParams.set('operation', 'allOf')
         }
-        if (options.negativeStat)
+        if (options?.negativeStat)
           url.searchParams.set('negative_stats', options.negativeStat)
         return next({ ...ctx, url: url.toString() })
       }

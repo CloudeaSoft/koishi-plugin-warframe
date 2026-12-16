@@ -67,14 +67,17 @@ describe('riven order attribute filters', () => {
   const originalAttributes = globalRivenAttribute
   const originalOrders = wfmClient.rivens.getOrders
   const requests: URL[] = []
+  const byPolarity = new Map<string, RivenOrder[]>()
   let orders: RivenOrder[]
   let failRequest: boolean
 
   beforeEach(() => {
     requests.length = 0
+    byPolarity.clear()
     orders = [order('match')]
     failRequest = false
     const weapons = [
+      { ...items.data[0], slug: 'phantasma', i18n: { 'zh-hans': { name: '幻离子' }, 'en': { name: 'Phantasma' } } },
       { ...items.data[0], slug: 'torid', i18n: { 'zh-hans': { name: '托里德' }, 'en': { name: 'Torid' } } },
       { ...items.data[0], slug: 'kuva_bramma', i18n: { 'zh-hans': { name: '赤毒 布拉玛' }, 'en': { name: 'Kuva Bramma' } } },
       { ...items.data[0], slug: 'skana', i18n: { 'zh-hans': { name: '空刃' }, 'en': { name: 'Skana' } } },
@@ -82,14 +85,17 @@ describe('riven order attribute filters', () => {
     overrideGlobalRivenItemData(createAsyncCache(() => globalRivenItemFactory(weapons), -1))
     overrideGlobalRivenAttribute(createAsyncCache(() => globalRivenAttributeFactory(fixtureAttributes), -1))
     const client = createPluginWfmClient(async (input) => {
-      requests.push(new URL(input.url))
-      if (failRequest) {
+      const url = new URL(input.url)
+      requests.push(url)
+      const polarity = url.searchParams.get('polarity')
+      const page = polarity ? byPolarity.get(polarity) : orders
+      if (failRequest || !page) {
         throw new Error('offline')
       }
       return {
         status: 200,
         ok: true,
-        json: async () => ({ payload: { auctions: structuredClone(orders) } }),
+        json: async () => ({ payload: { auctions: structuredClone(page) } }),
         text: async () => '',
       }
     })
@@ -132,7 +138,60 @@ describe('riven order attribute filters', () => {
     }
     expect(requests.map(url => url.searchParams.get('weapon_url_name'))).to.deep.equal(['kuva_bramma', 'kuva_bramma'])
     expect(requests[0].searchParams.has('positive_stats')).to.equal(false)
+    expect(requests[0].searchParams.get('buyout_policy')).to.equal('direct')
     expect(requests[1].searchParams.get('positive_stats')).to.equal('critical_chance')
+  })
+
+  it('finds in-game Phantasma sellers beyond the cheapest 100 offline listings', async () => {
+    orders = Array.from({ length: 100 }, (_, i) => order(String(i), 20))
+    for (const listing of orders) {
+      listing.owner.status = 'offline'
+    }
+    byPolarity.set('madurai', [orders[0], order('a', 80), order('b', 100)])
+    byPolarity.set('naramon', [order('c', 70), order('d', 90)])
+    byPolarity.set('vazarin', [order('e', 64), order('f', 120)])
+
+    const result = await getRivenOrders('幻离子')
+    if (!result.ok) {
+      throw new Error(result.error.code)
+    }
+    expect(result.data.orders.map(o => o.id)).to.deep.equal(['e', 'c', 'a', 'd', 'b'])
+    expect(requests).to.have.length(4)
+    for (const url of requests) {
+      expect(url.searchParams.get('weapon_url_name')).to.equal('phantasma')
+      expect(url.searchParams.get('buyout_policy')).to.equal('direct')
+    }
+    await getRivenOrders('幻离子')
+    expect(requests).to.have.length(4)
+  })
+
+  it('preserves filters and deduplicates orders when a polarity request fails', async () => {
+    orders = Array.from({ length: 100 }, (_, i) => order(String(i), 20))
+    for (const listing of orders.slice(1)) {
+      listing.owner.status = 'offline'
+    }
+    byPolarity.set('madurai', [orders[0], order('extra', 40)])
+    byPolarity.set('naramon', [])
+    const result = await getRivenOrders('托里德 多重 负变焦')
+    if (!result.ok) {
+      throw new Error(result.error.code)
+    }
+    expect(result.data.orders.map(o => o.id)).to.deep.equal(['0', 'extra'])
+    for (const url of requests) {
+      expect(url.searchParams.get('positive_stats')).to.equal('multishot')
+      expect(url.searchParams.get('negative_stats')).to.equal('zoom')
+    }
+  })
+
+  it('distinguishes incomplete searches from an empty result and skips extra requests for a full top five', async () => {
+    orders = Array.from({ length: 100 }, (_, i) => order(String(i)))
+    expect((await getRivenOrders('幻离子')).ok).to.equal(true)
+    expect(requests).to.have.length(1)
+    for (const listing of orders) {
+      listing.owner.status = 'offline'
+    }
+    const result = await getRivenOrders('托里德')
+    expect(result).to.deep.equal({ ok: false, error: { code: 'wfm.rivenOrderFetchFailed', retryable: true } })
   })
 
   it('grades each order using its own rank and detected weapon version', async () => {
