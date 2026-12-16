@@ -10,6 +10,26 @@ function card(name: string, chance: number, damage: number, rank = 8): RivenAnal
 }
 
 describe('automatic riven weapon version analysis', () => {
+  it('matches physical rolls from one update at a time, including pre-Tau screenshots', () => {
+    const physicalCard = (impact: number, slash: number): RivenAnalysisInput => ({
+      name: 'Boltor',
+      attributes: [
+        { attr: { gameRef: 'WeaponImpactDamageMod' }, value: impact, prefix: '+' },
+        { attr: { gameRef: 'WeaponSlashDamageMod' }, value: slash, prefix: '+' },
+      ],
+    })
+    for (const value of [213.8, 142.6]) {
+      const result = analyzeRiven(physicalCard(value, value))
+      if (!result.ok) {
+        throw new Error(result.error.code)
+      }
+      expect(result.data.disposition).to.equal(1.2)
+      expect(result.data.buffs[0].percent).to.be.closeTo(0, 0.0005)
+      expect(result.data.notes?.join('') ?? '').to.equal(value === 142.6 ? '物理伤害按 45.0 更新前的数值计算。' : '')
+    }
+    expect(analyzeRiven(physicalCard(213.8, 142.6)).ok).to.equal(false)
+  })
+
   it('accepts the unified disposition for every selected rifle version', () => {
     for (const name of ['Boltor', 'Boltor Prime', 'Telos Boltor', 'Torid', 'Kuva Bramma']) {
       const result = analyzeRiven(card(name, 178.2, 142.6), name)

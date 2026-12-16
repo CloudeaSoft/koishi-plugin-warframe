@@ -1,6 +1,6 @@
 import type { RivenCalculationStat } from '../../infrastructure/wf/riven-export-adapter'
 import type { RivenAnalysisInput, RivenStatAnalyzeResult, RivenStatAnalyzsis, RivenStatCountType, RivenWeaponDisposition, WarframeResult } from '../../types'
-import { rivenStatsByType } from '../../data/wf/rivenBaseValues'
+import { preTauPhysicalBase, rivenStatsByType } from '../../data/wf/rivenBaseValues'
 import { getRivenWeaponCandidates, weaponRivenDispositionDict } from '../../data/wf/rivenDisposition'
 import { rivenStatFixFactor } from '../../data/wf/rivenStatData'
 import { failure } from '../../types/warframe-result'
@@ -19,11 +19,15 @@ export function analyzeRiven(input: RivenAnalysisInput, variant?: string): Warfr
   }
 
   const matches: { data: RivenStatAnalyzeResult, score: number, key: string }[] = []
-  // Hotfix 44.1.3 unifies every version at 1.2. Only try historical
-  // dispositions when no version matches, so old screenshots still work.
-  for (const disposition of [1.2, undefined]) {
+  // Match the entire card against one ruleset, newest first. Dispositions
+  // were unified before Tau changed physical damage.
+  for (const model of [
+    { disposition: 1.2, preTau: false },
+    { disposition: 1.2, preTau: true },
+    { disposition: undefined, preTau: true },
+  ]) {
     for (const candidate of candidates) {
-      const result = analyzeWeaponRivenStat(input, candidate, disposition)
+      const result = analyzeWeaponRivenStat(input, candidate, model.disposition, model.preTau)
       if (!result.ok)
         return result
       const stats = [...result.data.buffs, ...result.data.curses]
@@ -91,6 +95,7 @@ function analyzeWeaponRivenStat(
   parseResult: RivenAnalysisInput,
   weaponRiven: RivenWeaponDisposition,
   disposition = weaponRiven.calc.disposition,
+  preTau = false,
 ): WarframeResult<RivenStatAnalyzeResult> {
   const rank = parseResult.rank ?? 8
   if (!Number.isInteger(rank) || rank < 0 || rank > 8)
@@ -99,7 +104,7 @@ function analyzeWeaponRivenStat(
   if (!stats || parseResult.attributes.length < 2 || parseResult.attributes.length > 4) {
     return failure('riven.statTypeError')
   }
-  const entries: { stat: RivenCalculationStat, value: number, displayedValue: number, positive: boolean, sourceIndex: number }[] = []
+  const entries: { stat: RivenCalculationStat, legacyBase?: number, value: number, displayedValue: number, positive: boolean, sourceIndex: number }[] = []
   const notes: string[] = []
   for (const [sourceIndex, entry] of parseResult.attributes.entries()) {
     const stat = stats.find(s => s.gameRef === entry.attr.gameRef)
@@ -114,7 +119,8 @@ function analyzeWeaponRivenStat(
       return failure('riven.statTypeError')
     if (entries.some(e => e.stat.gameRef === stat.gameRef))
       return failure('riven.statTypeError')
-    entries.push({ stat, value, displayedValue: entry.value, positive, sourceIndex })
+    const legacyBase = preTau ? preTauPhysicalBase(weaponRiven.calc.riventype, stat.gameRef) : undefined
+    entries.push({ stat, legacyBase, value, displayedValue: entry.value, positive, sourceIndex })
   }
   const buffs = entries.filter(e => e.positive)
   const curses = entries.filter(e => !e.positive)
@@ -123,7 +129,8 @@ function analyzeWeaponRivenStat(
   const layout = `${buffs.length}${curses.length ? '1' : ''}` as RivenStatCountType
   const factors = rivenStatFixFactor[layout]
   const analyze = (entry: typeof entries[number]): RivenStatAnalyzsis => {
-    const standard = entry.stat.baseValue * disposition * (entry.positive ? factors.buffFactor : factors.curseFactor) * (rank + 1) / 9
+    const base = entry.legacyBase ?? entry.stat.baseValue
+    const standard = base * disposition * (entry.positive ? factors.buffFactor : factors.curseFactor) * (rank + 1) / 9
     const offset = entry.stat.unit === 'multiply' ? 1 : 0
     return {
       gameRef: entry.stat.gameRef,
@@ -136,6 +143,8 @@ function analyzeWeaponRivenStat(
       max: Math.max(standard * 0.9, standard * 1.1) + offset,
     }
   }
+  if (entries.some(e => e.legacyBase !== undefined))
+    notes.push('物理伤害按 45.0 更新前的数值计算。')
   if (entries.some(e => e.stat.spliced))
     notes.push('融合词条为参考范围；实际融合数值的继承方式尚未验证。')
   return { ok: true, data: {

@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer'
 import { createHash } from 'node:crypto'
-import { mkdir, rename, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -78,7 +78,7 @@ export function decompressIndex(data) {
   })
 }
 
-async function refresh() {
+async function refresh(previous) {
   const documents = {}
   const sources = {}
   for (const lang of ['en', 'zh']) {
@@ -86,11 +86,20 @@ async function refresh() {
     sources[`index_${lang}`] = index.source
     const text = await decompressIndex(index.data)
     for (const kind of ['ExportUpgrades', 'ExportWeapons']) {
+      if (previous && kind === 'ExportWeapons') {
+        sources[`ExportWeapons_${lang}`] = previous.sources[`ExportWeapons_${lang}`]
+        continue
+      }
       const entry = manifestEntry(text, kind, lang)
       const { data, source } = await download(`${BASE}Manifest/${entry}`)
       sources[`${kind}_${lang}`] = source
       documents[`${kind}_${lang}`] = JSON.parse(data.toString('utf8'))
     }
+  }
+  if (previous) {
+    // Reuse the same validation as a full download without replacing historical dispositions.
+    documents.ExportWeapons_en = { ExportWeapons: previous.weapons }
+    documents.ExportWeapons_zh = { ExportWeapons: Object.entries(previous.weaponNamesZh).map(([uniqueName, name]) => ({ uniqueName, name })) }
   }
   const snapshot = makeSnapshot(documents.ExportUpgrades_en, documents.ExportWeapons_en, documents.ExportUpgrades_zh, documents.ExportWeapons_zh)
   if (snapshot.upgrades.length < 7 || snapshot.upgradesZh.length < 7)
@@ -100,10 +109,14 @@ async function refresh() {
 
 async function main() {
   const args = process.argv.slice(2)
+  const upgradesOnly = args[0] === '--upgrades-only'
+  if (upgradesOnly)
+    args.shift()
   if (args.length && (args[0] !== '--output' || args.length !== 2))
-    throw new Error('Usage: yarn riven:update [--output <path>]')
-  const output = resolve(args[1] ?? fileURLToPath(new URL('../src/warframe/assets/riven-public-export.json', import.meta.url)))
-  const snapshot = await refresh()
+    throw new Error('Usage: yarn riven:update [--upgrades-only] [--output <path>]')
+  const bundled = fileURLToPath(new URL('../src/warframe/assets/riven-public-export.json', import.meta.url))
+  const output = resolve(args[1] ?? bundled)
+  const snapshot = await refresh(upgradesOnly ? JSON.parse(await readFile(bundled, 'utf8')) : undefined)
   const temporary = `${output}.${process.pid}.tmp`
   await mkdir(dirname(output), { recursive: true })
   try {

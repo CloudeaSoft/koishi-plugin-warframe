@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "downloadedAt": "2026-10-09T08:05:01.454Z",
+  "downloadedAt": "2026-12-16T03:26:09.541Z",
   "sources": {
     "index_en": {
       "url": "https://content.warframe.com/PublicExport/index_en.txt.lzma",
-      "sha256": "b8830c0dc052f9ea1c4891a603cc70eab5c54e9196918252f6df1f6343a760fd",
-      "bytes": 494
+      "sha256": "5c1c5539b1772912f879441475b9ef39efab1642d190ace9cd8fb05256f67482",
+      "bytes": 492
     },
     "ExportUpgrades_en": {
-      "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_en.json!00_VyAyYCx-vby5YN-tLPimVw",
-      "sha256": "20d3da857b4b5bd6770464eb1acd772b7f21a079ea19bd61c0db2aa61f47e012",
-      "bytes": 3006928
+      "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_en.json!00_pPJa23Hb0rU0A6uQ9U2jGQ",
+      "sha256": "013f2bf1a4c0db5ab02c98ae68dbc4c8e47393a1396883d7639076223a6dd683",
+      "bytes": 3027926
     },
     "ExportWeapons_en": {
       "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_en.json!00_Gc0L4wW0CV-32zYTc4dX-A",
@@ -19,13 +19,13 @@
     },
     "index_zh": {
       "url": "https://content.warframe.com/PublicExport/index_zh.txt.lzma",
-      "sha256": "f2df7e044f28aa012011974998bedfd2a18f9be79fa7e231eafb3bdaee0e1115",
-      "bytes": 491
+      "sha256": "ecadbdee49d034a2d888bab57f6853b1f650bee6df64c709d00f28af48a00a1d",
+      "bytes": 494
     },
     "ExportUpgrades_zh": {
-      "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_zh.json!00_Rck5KpmU608p4TYI1p+9DQ",
-      "sha256": "b77250fef62a6b77d6ff547b4d685fd4751830c16e4aade817f9714651daa41a",
-      "bytes": 3068310
+      "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_zh.json!00_DMn3dFKgxyEm8u9xMyimkA",
+      "sha256": "30ffbea507102e217d1d739aa114c66069bd931b959210c1b70734358c06d463",
+      "bytes": 3090923
     },
     "ExportWeapons_zh": {
       "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_zh.json!00_MpjvpAptVDaY2Nr0KXtSHA",
@@ -43,7 +43,7 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.0099999998,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             }
           ]
@@ -120,7 +120,7 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.0099999998,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             }
           ]
@@ -142,7 +142,7 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.0099999998,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             }
           ]
@@ -319,8 +319,7 @@
           "upgradeValues": [
             {
               "value": -0.0049999999,
-              "locTag": "|val|% Ammo Efficiency",
-              "reverseValueSymbol": true
+              "locTag": "|val|% Ammo Efficiency"
             }
           ]
         },
@@ -456,7 +455,7 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.0133,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             }
           ]
@@ -467,7 +466,7 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.0133,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             }
           ]
@@ -478,7 +477,7 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.0133,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             }
           ]
@@ -875,7 +874,7 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.01333,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             }
           ]
@@ -952,7 +951,7 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             }
           ]
@@ -974,7 +973,7 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             }
           ]
@@ -1162,8 +1161,7 @@
           "upgradeValues": [
             {
               "value": -0.0049999999,
-              "locTag": "|val|% Ammo Efficiency",
-              "reverseValueSymbol": true
+              "locTag": "|val|% Ammo Efficiency"
             }
           ]
         },
@@ -1299,7 +1297,7 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.01333,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             }
           ]
@@ -1376,7 +1374,7 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             }
           ]
@@ -1398,7 +1396,7 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             }
           ]
@@ -1586,8 +1584,7 @@
           "upgradeValues": [
             {
               "value": -0.0049999999,
-              "locTag": "|val|% Ammo Efficiency",
-              "reverseValueSymbol": true
+              "locTag": "|val|% Ammo Efficiency"
             }
           ]
         },
@@ -1723,7 +1720,7 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.01333,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             }
           ]
@@ -1803,7 +1800,7 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             }
           ]
@@ -1825,7 +1822,7 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             }
           ]
@@ -2013,8 +2010,7 @@
           "upgradeValues": [
             {
               "value": -0.0049999999,
-              "locTag": "|val|% Ammo Efficiency",
-              "reverseValueSymbol": true
+              "locTag": "|val|% Ammo Efficiency"
             }
           ]
         },
@@ -2150,7 +2146,7 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.01333,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             }
           ]
@@ -2230,7 +2226,7 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             }
           ]
@@ -2252,7 +2248,7 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             }
           ]
@@ -2429,8 +2425,7 @@
           "upgradeValues": [
             {
               "value": -0.0049999999,
-              "locTag": "|val|% Ammo Efficiency",
-              "reverseValueSymbol": true
+              "locTag": "|val|% Ammo Efficiency"
             }
           ]
         },
@@ -2588,11 +2583,11 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.0133,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             },
             {
-              "value": 0.066500001
+              "value": 0.1
             }
           ]
         },
@@ -2602,11 +2597,11 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.0133,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             },
             {
-              "value": 0.066500001
+              "value": 0.1
             }
           ]
         },
@@ -2616,11 +2611,11 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.0133,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             },
             {
-              "value": 0.066500001
+              "value": 0.1
             }
           ]
         },
@@ -2853,8 +2848,8 @@
         },
         {
           "tag": "WeaponMeleeHeavyAttackDamageMod",
-          "prefixTag": "laci",
-          "suffixTag": "nus",
+          "prefixTag": "tori",
+          "suffixTag": "bo",
           "upgradeValues": [
             {
               "value": 0.0133,
@@ -2864,8 +2859,8 @@
         },
         {
           "tag": "WeaponMeleeHeavyAttackChargeMod",
-          "prefixTag": "laci",
-          "suffixTag": "nus",
+          "prefixTag": "uti",
+          "suffixTag": "tia",
           "upgradeValues": [
             {
               "value": 0.0133,
@@ -2875,8 +2870,8 @@
         },
         {
           "tag": "WeaponMeleeParryAngleMod",
-          "prefixTag": "laci",
-          "suffixTag": "nus",
+          "prefixTag": "defi",
+          "suffixTag": "so",
           "upgradeValues": [
             {
               "value": 0.0089999996,
@@ -2886,8 +2881,8 @@
         },
         {
           "tag": "WeaponMeleeSlamDamageMod",
-          "prefixTag": "laci",
-          "suffixTag": "nus",
+          "prefixTag": "proci",
+          "suffixTag": "lam",
           "upgradeValues": [
             {
               "value": 0.0133,
@@ -3018,7 +3013,7 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.0099999998,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             }
           ]
@@ -3095,7 +3090,7 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.0099999998,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             }
           ]
@@ -3117,7 +3112,7 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.0099999998,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             }
           ]
@@ -3294,8 +3289,7 @@
           "upgradeValues": [
             {
               "value": -0.0049999999,
-              "locTag": "|val|% Ammo Efficiency",
-              "reverseValueSymbol": true
+              "locTag": "|val|% Ammo Efficiency"
             }
           ]
         },
@@ -3431,7 +3425,7 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.0133,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             }
           ]
@@ -3442,7 +3436,7 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.0133,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             }
           ]
@@ -3453,7 +3447,7 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.0133,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             }
           ]
@@ -3850,7 +3844,7 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.01333,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             }
           ]
@@ -3927,7 +3921,7 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             }
           ]
@@ -3949,7 +3943,7 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             }
           ]
@@ -4137,8 +4131,7 @@
           "upgradeValues": [
             {
               "value": -0.0049999999,
-              "locTag": "|val|% Ammo Efficiency",
-              "reverseValueSymbol": true
+              "locTag": "|val|% Ammo Efficiency"
             }
           ]
         },
@@ -4274,7 +4267,7 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.01333,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             }
           ]
@@ -4351,7 +4344,7 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             }
           ]
@@ -4373,7 +4366,7 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             }
           ]
@@ -4561,8 +4554,7 @@
           "upgradeValues": [
             {
               "value": -0.0049999999,
-              "locTag": "|val|% Ammo Efficiency",
-              "reverseValueSymbol": true
+              "locTag": "|val|% Ammo Efficiency"
             }
           ]
         },
@@ -4698,7 +4690,7 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.01333,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             }
           ]
@@ -4778,7 +4770,7 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             }
           ]
@@ -4800,7 +4792,7 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             }
           ]
@@ -4988,8 +4980,7 @@
           "upgradeValues": [
             {
               "value": -0.0049999999,
-              "locTag": "|val|% Ammo Efficiency",
-              "reverseValueSymbol": true
+              "locTag": "|val|% Ammo Efficiency"
             }
           ]
         },
@@ -5125,7 +5116,7 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.01333,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             }
           ]
@@ -5205,7 +5196,7 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             }
           ]
@@ -5227,7 +5218,7 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.013333,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             }
           ]
@@ -5404,8 +5395,7 @@
           "upgradeValues": [
             {
               "value": -0.0049999999,
-              "locTag": "|val|% Ammo Efficiency",
-              "reverseValueSymbol": true
+              "locTag": "|val|% Ammo Efficiency"
             }
           ]
         },
@@ -5563,11 +5553,11 @@
           "suffixTag": "cak",
           "upgradeValues": [
             {
-              "value": 0.0133,
+              "value": 0.02,
               "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture"
             },
             {
-              "value": 0.066500001
+              "value": 0.1
             }
           ]
         },
@@ -5577,11 +5567,11 @@
           "suffixTag": "ton",
           "upgradeValues": [
             {
-              "value": 0.0133,
+              "value": 0.02,
               "locTag": "|val|% <DT_IMPACT_COLOR>Impact"
             },
             {
-              "value": 0.066500001
+              "value": 0.1
             }
           ]
         },
@@ -5591,11 +5581,11 @@
           "suffixTag": "sus",
           "upgradeValues": [
             {
-              "value": 0.0133,
+              "value": 0.02,
               "locTag": "|val|% <DT_SLASH_COLOR>Slash"
             },
             {
-              "value": 0.066500001
+              "value": 0.1
             }
           ]
         },
@@ -5828,8 +5818,8 @@
         },
         {
           "tag": "WeaponMeleeHeavyAttackDamageMod",
-          "prefixTag": "laci",
-          "suffixTag": "nus",
+          "prefixTag": "tori",
+          "suffixTag": "bo",
           "upgradeValues": [
             {
               "value": 0.0133,
@@ -5839,8 +5829,8 @@
         },
         {
           "tag": "WeaponMeleeHeavyAttackChargeMod",
-          "prefixTag": "laci",
-          "suffixTag": "nus",
+          "prefixTag": "uti",
+          "suffixTag": "tia",
           "upgradeValues": [
             {
               "value": 0.0133,
@@ -5850,8 +5840,8 @@
         },
         {
           "tag": "WeaponMeleeParryAngleMod",
-          "prefixTag": "laci",
-          "suffixTag": "nus",
+          "prefixTag": "defi",
+          "suffixTag": "so",
           "upgradeValues": [
             {
               "value": 0.0089999996,
@@ -5861,8 +5851,8 @@
         },
         {
           "tag": "WeaponMeleeSlamDamageMod",
-          "prefixTag": "laci",
-          "suffixTag": "nus",
+          "prefixTag": "proci",
+          "suffixTag": "lam",
           "upgradeValues": [
             {
               "value": 0.0133,

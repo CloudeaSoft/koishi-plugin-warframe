@@ -151,6 +151,24 @@ describe('riven order attribute filters', () => {
     expect(resultOrder.item.attributes[2].grade).to.be.closeTo(0.0675, 0.001)
   })
 
+  it('grades an unranked Update 45 physical curse alongside ordinary buffs', async () => {
+    orders[0].item.mod_rank = 0
+    orders[0].item.attributes = [
+      { url_name: 'critical_chance', positive: true, value: 18.8 },
+      { url_name: 'critical_damage', positive: true, value: 15 },
+      { url_name: 'impact_damage', positive: true, value: 22.5 },
+      { url_name: 'puncture_damage', positive: false, value: 17.1 },
+    ]
+    const result = await getRivenOrders('托里德')
+    if (!result.ok) {
+      throw new Error(result.error.code)
+    }
+    const listing = result.data.orders[0]
+    expect(listing.analysis?.disposition).to.equal(1.2)
+    expect(listing.item.attributes[2].grade).to.be.closeTo(0, 1e-8)
+    expect(listing.item.attributes[3].grade).to.be.closeTo(0.05, 1e-8)
+  })
+
   it('keeps listings when grading is unavailable and does not invent a score', async () => {
     orders[0].item.attributes[0].value = 9999
     const result = await getRivenOrders('托里德')
